@@ -1,11 +1,24 @@
-﻿# Trial Licensing System Backend
+# Trial Licensing System Backend
 
-Production-grade backend for desktop trial licensing using:
+Production‑grade backend for trial licensing and analytics, built with:
 
 - Node.js
 - Firebase Cloud Functions (2nd gen)
 - Firebase Admin SDK
 - Firestore
+- JWT
+
+## Overview
+
+This project enables developers to issue and verify device‑specific trial licenses, while collecting usage analytics for insight dashboards. Admins can manage projects, extend or revoke trials, and monitor real‑time device activity via the React admin panel.
+
+## How to Use
+
+1. Deploy the Cloud Functions (`firebase deploy --only functions`).
+2. Set up the admin panel (`npm install && npx serve admin-panel`).
+3. Use the provided API endpoints (`startTrial`, `verifyTrial`, and admin APIs) from your client application to manage trials.
+4. Monitor trials and analytics through the admin dashboard.
+
 - JWT
 
 ## System Guide
