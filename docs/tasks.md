@@ -12,6 +12,8 @@
 - Implemented hybrid Session Close tracking (Solution A server-side error check in `sessionGrouping.js` + Solution C next-boot recovery & heartbeat in `AnalyticsLifecycleTracker.cs`).
 - Implemented unified `RS256` asymmetric Online + Offline licensing across `functions/trialService.js`, `functions/index.js`, `admin-panel/src/pages/ClientRegistry.jsx`, and Unity `Assets/Modules/License Verifier - Online/Script/LicenseVerifier.cs` & `LicenseSample.cs`.
 - Made `admin-panel` fully mobile-responsive across the layout shell, slide-over sidebar drawer, header, notification panel, toast stack, modals, and all pages (`Login`, `Dashboard`, `GlobalSearch`, `ClientRegistry`, `HardwareInsights`, `AnalyticsDashboard`, `ClientAnalytics`, `Insights`, `LiveEvents`, `IntegrationHub`, `ProjectSettings`).
+- Replaced external `grainy-gradients.vercel.app/noise.svg` overlay with inline `.obsidian-noise-bg` SVG data URI in `admin-panel/src/index.css`, `Layout.jsx`, and `Login.jsx`.
+- Added `COLLECTION_GROUP` single-field `fieldOverrides` for `events.receivedAt` in `firestore.indexes.json` to resolve `/recent-events` `FAILED_PRECONDITION` 500 errors.
 
 ## Next up
 

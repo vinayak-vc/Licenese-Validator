@@ -36,7 +36,7 @@ export function Layout() {
       
       {/* 2. Obsidian Stealth Gradient & Mesh Layer (Middle) */}
       <div className="fixed inset-0 z-0 obsidian-stealth-bg opacity-90 backdrop-blur-[4px]"></div>
-      <div className="fixed inset-0 z-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.05] pointer-events-none"></div>
+      <div className="fixed inset-0 z-0 obsidian-noise-bg opacity-[0.05] pointer-events-none"></div>
 
       <div className="z-10 flex w-full min-w-0">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />

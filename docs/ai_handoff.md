@@ -39,6 +39,8 @@ Cloud Function -> Firestore `events` subcollection -> React
   - `index.css`, `components/layout/Layout.jsx`, `Sidebar.jsx`, `Header.jsx` — responsive slide-over sidebar drawer (`< lg`) with backdrop/close button, header hamburger toggle and responsive truncation, responsive Intel Feed footer, and `transform: none` end-state on `.nexus-page-unfold` so fixed modals/bars are viewport-anchored.
   - `components/NotificationPanel.jsx`, `context/ToastContext.jsx`, `components/ui/Card.jsx`, `components/ClientDetailModal.jsx`, `components/modals/CreateProjectModal.jsx` — full-width mobile anchoring, `max-h-[90dvh]` modal scrolling, and stacked mobile key-value rows.
   - `pages/Login.jsx`, `Dashboard.jsx`, `GlobalSearch.jsx`, `ClientRegistry.jsx`, `HardwareInsights.jsx`, `AnalyticsDashboard.jsx`, `ClientAnalytics.jsx`, `Insights.jsx`, `LiveEvents.jsx`, `IntegrationHub.jsx`, `ProjectSettings.jsx` — mobile card views for `ClientRegistry` (with shared `ClientRowActions`, mobile sort/select-all bar, and visible telemetry) and `GlobalSearch`, responsive floating batch action bar, scrollable retention table and tabs, `min-w-0` grid guards for code blocks, and non-overlapping `Login` Intel footer.
+- `admin-panel/src/index.css`, `Layout.jsx`, `Login.jsx` — replaced external `noise.svg` URL (402 Payment Required) with local `.obsidian-noise-bg` inline SVG data URI.
+- `firestore.indexes.json` — added `fieldOverrides` on `events.receivedAt` (`COLLECTION` + `COLLECTION_GROUP` ASC/DESC) for `adminRecentEvents` and project-wide `collectionGroup("events")` queries.
 
 ### Unity/unityvc-base-project
 

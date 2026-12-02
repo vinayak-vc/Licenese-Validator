@@ -41,7 +41,7 @@ export function Login() {
 
       {/* Obsidian Stealth Overlay */}
       <div className="fixed inset-0 z-0 obsidian-stealth-bg opacity-90 backdrop-blur-[6px]"></div>
-      <div className="fixed inset-0 z-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.05] pointer-events-none"></div>
+      <div className="fixed inset-0 z-0 obsidian-noise-bg opacity-[0.05] pointer-events-none"></div>
 
       <Card className="w-full max-w-md relative z-10 border-slate-800 bg-slate-900/80 backdrop-blur-md shadow-2xl">
         <CardHeader className="text-center pb-2 sm:pb-6">
