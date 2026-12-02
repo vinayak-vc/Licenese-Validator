@@ -30,8 +30,8 @@ export function Insights() {
 
   if (!selectedProjectId) {
     return (
-      <div className="flex flex-col items-center justify-center h-[70vh] text-slate-500 italic">
-        Pick a project on the left to explore insights.
+      <div className="flex flex-col items-center justify-center h-[70vh] text-slate-500 italic px-4 text-center">
+        Pick a project from the menu to explore insights.
       </div>
     );
   }
@@ -39,26 +39,26 @@ export function Insights() {
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
       <div>
-        <h2 className="text-3xl font-black tracking-tight text-slate-100 flex items-center gap-3">
-          <div className="p-2 rounded-xl bg-violet-500/10 text-violet-500 ring-1 ring-violet-500/20 shadow-lg shadow-violet-500/5">
+        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-100 flex items-center gap-3">
+          <div className="p-2 rounded-xl bg-violet-500/10 text-violet-500 ring-1 ring-violet-500/20 shadow-lg shadow-violet-500/5 shrink-0">
             <Sparkles size={24} />
           </div>
           Insights
         </h2>
-        <p className="text-slate-400 mt-2">
+        <p className="text-slate-400 text-sm sm:text-base mt-2">
           {project ? `Deeper analysis for ${project.name}.` : 'Deeper analysis.'}
         </p>
       </div>
 
-      <div className="flex items-center gap-2 border-b border-slate-800">
+      <div className="flex items-center gap-1 sm:gap-2 border-b border-slate-800 overflow-x-auto">
         {TABS.map(({ key, label, icon: Icon }) => (
           <button
             key={key}
             onClick={() => setTab(key)}
             className={
               tab === key
-                ? 'flex items-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-widest text-cyan-400 border-b-2 border-cyan-500'
-                : 'flex items-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-widest text-slate-500 border-b-2 border-transparent hover:text-slate-300'
+                ? 'flex items-center gap-2 px-3 sm:px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-cyan-400 border-b-2 border-cyan-500 whitespace-nowrap shrink-0'
+                : 'flex items-center gap-2 px-3 sm:px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-slate-500 border-b-2 border-transparent hover:text-slate-300 whitespace-nowrap shrink-0'
             }
           >
             <Icon size={14} /> {label}
@@ -120,7 +120,7 @@ function FunnelPanel({ project }) {
             value={stepDraft}
             onChange={(e) => setStepDraft(e.target.value)}
             placeholder="add event name..."
-            className="bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-cyan-500/50"
+            className="w-full sm:w-auto bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-cyan-500/50"
             onKeyDown={(e) => {
               if (e.key === 'Enter' && stepDraft.trim()) {
                 setSteps([...steps, stepDraft.trim()]);
@@ -130,7 +130,7 @@ function FunnelPanel({ project }) {
           />
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <select
             value={windowDays}
             onChange={(e) => setWindowDays(Number(e.target.value))}
@@ -160,11 +160,11 @@ function FunnelPanel({ project }) {
               const width = data.steps[0].count === 0 ? 0 : (step.count / data.steps[0].count) * 100;
               return (
                 <div key={index} className="space-y-1">
-                  <div className="flex justify-between text-xs">
-                    <span className="font-bold text-slate-200">
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 text-xs">
+                    <span className="font-bold text-slate-200 break-all">
                       Step {index + 1}: <span className="font-mono text-slate-300">{step.name}</span>
                     </span>
-                    <span className="text-slate-400">
+                    <span className="text-slate-400 shrink-0">
                       {step.count.toLocaleString()}
                       {index > 0 && <span className="text-slate-600 ml-2">({step.pctOfPrev}% from prior)</span>}
                     </span>
@@ -210,14 +210,14 @@ function RetentionPanel({ project }) {
 
   return (
     <Card className="bg-slate-900/50 border-slate-800 shadow-xl">
-      <CardHeader className="flex flex-row items-center justify-between">
+      <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-          <Users size={14} className="text-emerald-500" /> Retention by Install Cohort
+          <Users size={14} className="text-emerald-500 shrink-0" /> Retention by Install Cohort
         </CardTitle>
         <select
           value={windowDays}
           onChange={(e) => setWindowDays(Number(e.target.value))}
-          className="bg-slate-950 border border-slate-800 rounded px-3 py-1 text-xs text-slate-200"
+          className="bg-slate-950 border border-slate-800 rounded px-3 py-1.5 text-xs text-slate-200 self-start sm:self-auto"
         >
           {WINDOW_OPTIONS.map((o) => (
             <option key={o.value} value={o.value}>{o.label}</option>
@@ -233,28 +233,30 @@ function RetentionPanel({ project }) {
           </p>
         )}
         {data?.cohorts && data.cohorts.length > 0 && (
-          <table className="w-full text-xs">
-            <thead>
-              <tr className="text-[10px] uppercase tracking-widest text-slate-500">
-                <th className="text-left py-2 pr-4">Install Day</th>
-                <th className="text-right py-2 px-4">Installed</th>
-                <th className="text-right py-2 px-4">D1</th>
-                <th className="text-right py-2 px-4">D7</th>
-                <th className="text-right py-2 px-4">D30</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.cohorts.map((cohort) => (
-                <tr key={cohort.day} className="border-t border-slate-800">
-                  <td className="py-2 pr-4 font-mono text-slate-300">{cohort.day}</td>
-                  <td className="py-2 px-4 text-right text-slate-200">{cohort.size}</td>
-                  <RetentionCell count={cohort.d1} size={cohort.size} />
-                  <RetentionCell count={cohort.d7} size={cohort.size} />
-                  <RetentionCell count={cohort.d30} size={cohort.size} />
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs min-w-[360px]">
+              <thead>
+                <tr className="text-[10px] uppercase tracking-widest text-slate-500">
+                  <th className="text-left py-2 pr-4">Install Day</th>
+                  <th className="text-right py-2 px-3 sm:px-4">Installed</th>
+                  <th className="text-right py-2 px-3 sm:px-4">D1</th>
+                  <th className="text-right py-2 px-3 sm:px-4">D7</th>
+                  <th className="text-right py-2 px-3 sm:px-4">D30</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {data.cohorts.map((cohort) => (
+                  <tr key={cohort.day} className="border-t border-slate-800">
+                    <td className="py-2 pr-4 font-mono text-slate-300 whitespace-nowrap">{cohort.day}</td>
+                    <td className="py-2 px-3 sm:px-4 text-right text-slate-200">{cohort.size}</td>
+                    <RetentionCell count={cohort.d1} size={cohort.size} />
+                    <RetentionCell count={cohort.d7} size={cohort.size} />
+                    <RetentionCell count={cohort.d30} size={cohort.size} />
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </CardContent>
     </Card>

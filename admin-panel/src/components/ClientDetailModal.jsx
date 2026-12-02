@@ -95,22 +95,22 @@ export function ClientDetailModal({ client, projectId, onClose, onSaved }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-slate-950/80 backdrop-blur-sm p-4 sm:p-8 animate-in fade-in duration-150"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 sm:p-8 animate-in fade-in duration-150"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl ring-1 ring-white/10 my-auto animate-in zoom-in-95 duration-150"
+        className="relative w-full max-w-2xl max-h-[90dvh] flex flex-col bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl ring-1 ring-white/10 overflow-hidden animate-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between p-6 border-b border-slate-800">
-          <div className="min-w-0">
+        <div className="flex flex-wrap items-start justify-between gap-3 p-4 sm:p-6 border-b border-slate-800 shrink-0">
+          <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <FlagIcon flag={flag} className="!w-8 !h-6" />
-              <h3 className="text-lg font-black text-slate-100 truncate">{title}</h3>
+              <FlagIcon flag={flag} className="!w-8 !h-6 shrink-0" />
+              <h3 className="text-base sm:text-lg font-black text-slate-100 truncate">{title}</h3>
             </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-[11px] font-mono text-slate-500">
-              <span className="truncate">ID: {client.deviceId}</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5 text-[11px] font-mono text-slate-500">
+              <span className="break-all">ID: {client.deviceId}</span>
               <span>IP: {client.ip || '---.---.---.---'}</span>
               {flag?.label && (
                 <span className="inline-flex items-center gap-1">
@@ -119,7 +119,7 @@ export function ClientDetailModal({ client, projectId, onClose, onSaved }) {
               )}
             </div>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0 ml-auto">
             {!editing && (
               <Button size="sm" variant="secondary" className="gap-1.5 h-8" onClick={startEdit}>
                 <Pencil size={13} /> Add / Edit
@@ -136,7 +136,7 @@ export function ClientDetailModal({ client, projectId, onClose, onSaved }) {
         </div>
 
         {/* Body */}
-        <div className="p-6 space-y-5 max-h-[60vh] overflow-y-auto">
+        <div className="p-4 sm:p-6 space-y-5 flex-1 overflow-y-auto">
           {editing ? (
             <>
               <p className="text-[11px] text-slate-500">
@@ -191,13 +191,13 @@ export function ClientDetailModal({ client, projectId, onClose, onSaved }) {
                   </div>
                   <div className="divide-y divide-slate-800/50">
                     {group.fields.map((f) => (
-                      <div key={f.label} className="flex items-start gap-4 px-4 py-2.5">
-                        <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider w-40 shrink-0">
+                      <div key={f.label} className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4 px-4 py-2.5">
+                        <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-wider sm:w-40 shrink-0">
                           {f.label}
                         </span>
                         <span
                           className={cn(
-                            'text-xs text-slate-200 break-words min-w-0',
+                            'text-xs text-slate-200 break-all sm:break-words min-w-0',
                             (f.label === 'Unique Identifier' || f.label === 'Build GUID') && 'font-mono'
                           )}
                         >

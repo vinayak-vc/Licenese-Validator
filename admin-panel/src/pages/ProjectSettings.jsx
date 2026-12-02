@@ -49,19 +49,19 @@ export function ProjectSettings() {
   };
 
   return (
-    <div className="space-y-8 max-w-5xl mx-auto pb-12">
+    <div className="space-y-6 sm:space-y-8 max-w-5xl mx-auto pb-12">
       <div>
-        <h2 className="text-3xl font-black tracking-tight text-slate-100">Core Configuration</h2>
-        <p className="text-slate-400 mt-2">Manage security protocols and project metadata for <span className="text-cyan-400 font-mono">{selectedProject.projectId}</span>.</p>
+        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-100">Core Configuration</h2>
+        <p className="text-slate-400 text-sm sm:text-base mt-2">Manage security protocols and project metadata for <span className="text-cyan-400 font-mono break-all">{selectedProject.projectId}</span>.</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div className="md:col-span-2 space-y-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="lg:col-span-2 space-y-6 sm:space-y-8 min-w-0">
           <Card className="bg-slate-900/50 border-slate-800 shadow-xl overflow-hidden">
             <div className="h-1 bg-cyan-500/50" />
-            <CardHeader className="p-6 pb-0">
+            <CardHeader className="p-4 sm:p-6 pb-0">
                <div className="flex items-center gap-3">
-                 <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-500 ring-1 ring-cyan-500/20">
+                 <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-500 ring-1 ring-cyan-500/20 shrink-0">
                     <Key size={18} />
                  </div>
                  <div>
@@ -70,17 +70,17 @@ export function ProjectSettings() {
                  </div>
                </div>
             </CardHeader>
-            <CardContent className="p-6 pt-8 space-y-6">
+            <CardContent className="p-4 sm:p-6 pt-6 sm:pt-8 space-y-6">
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Secure Access Key</label>
                   <span className="text-[10px] font-bold text-emerald-500 uppercase tracking-widest flex items-center gap-1">
                     <div className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" />
                     Encrypted State
                   </span>
                 </div>
-                <div className="flex gap-3">
-                  <div className="relative flex-1 group">
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <div className="relative flex-1 group min-w-0">
                     <div className="absolute inset-0 bg-cyan-500/5 blur-md group-focus-within:bg-cyan-500/10 transition-colors"></div>
                     <input
                       type={showKey ? 'text' : 'password'}
@@ -99,7 +99,7 @@ export function ProjectSettings() {
                   <Button 
                     variant="secondary" 
                     onClick={handleCopyKey}
-                    className="rounded-xl h-auto px-6 font-bold text-xs uppercase tracking-widest gap-2 bg-slate-800 hover:bg-slate-700"
+                    className="rounded-xl h-auto py-3 sm:py-2 px-6 font-bold text-xs uppercase tracking-widest gap-2 bg-slate-800 hover:bg-slate-700 shrink-0"
                   >
                     <Copy size={16} />
                     Copy
@@ -110,7 +110,7 @@ export function ProjectSettings() {
           </Card>
 
           <Card className="bg-slate-900/50 border-slate-800 border-dashed">
-            <CardContent className="p-8 flex items-center gap-6">
+            <CardContent className="p-5 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
                <div className="w-12 h-12 bg-slate-800 rounded-2xl flex items-center justify-center shrink-0">
                   <Globe size={24} className="text-slate-600" />
                </div>

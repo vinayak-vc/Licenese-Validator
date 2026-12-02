@@ -11,6 +11,7 @@
 - Fixed flag rendering on Windows by replacing emoji flags with `flagcdn.com` images in the admin panel.
 - Implemented hybrid Session Close tracking (Solution A server-side error check in `sessionGrouping.js` + Solution C next-boot recovery & heartbeat in `AnalyticsLifecycleTracker.cs`).
 - Implemented unified `RS256` asymmetric Online + Offline licensing across `functions/trialService.js`, `functions/index.js`, `admin-panel/src/pages/ClientRegistry.jsx`, and Unity `Assets/Modules/License Verifier - Online/Script/LicenseVerifier.cs` & `LicenseSample.cs`.
+- Made `admin-panel` fully mobile-responsive across the layout shell, slide-over sidebar drawer, header, notification panel, toast stack, modals, and all pages (`Login`, `Dashboard`, `GlobalSearch`, `ClientRegistry`, `HardwareInsights`, `AnalyticsDashboard`, `ClientAnalytics`, `Insights`, `LiveEvents`, `IntegrationHub`, `ProjectSettings`).
 
 ## Next up
 

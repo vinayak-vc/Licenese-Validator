@@ -50,7 +50,7 @@ export function LiveEvents() {
 
   if (!selectedProjectId) {
     return (
-      <div className="flex flex-col items-center justify-center h-[70vh] text-slate-500 italic">
+      <div className="flex flex-col items-center justify-center h-[70vh] text-slate-500 italic px-4 text-center">
         Pick a project to watch live activity.
       </div>
     );
@@ -58,10 +58,10 @@ export function LiveEvents() {
 
   return (
     <div className="space-y-4 max-w-5xl mx-auto">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-black tracking-tight text-slate-100 flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/30">
+          <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-100 flex items-center gap-3">
+            <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/30 shrink-0">
               <Radio size={18} className={running ? 'animate-pulse' : ''} />
             </div>
             Live Activity
@@ -75,8 +75,8 @@ export function LiveEvents() {
           onClick={() => setRunning((r) => !r)}
           className={
             running
-              ? 'inline-flex items-center gap-2 px-3 py-2 rounded text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20'
-              : 'inline-flex items-center gap-2 px-3 py-2 rounded text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700'
+              ? 'inline-flex items-center gap-2 px-3 py-2 rounded text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 self-start sm:self-auto shrink-0'
+              : 'inline-flex items-center gap-2 px-3 py-2 rounded text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 self-start sm:self-auto shrink-0'
           }
         >
           {running ? <><Pause size={12} /> Pause</> : <><Play size={12} /> Resume</>}
@@ -85,7 +85,7 @@ export function LiveEvents() {
 
       <Card className="bg-slate-900/50 border-slate-800 shadow-xl">
         <CardHeader>
-          <CardTitle className="text-xs font-black uppercase tracking-widest text-slate-500 flex items-center justify-between">
+          <CardTitle className="text-xs font-black uppercase tracking-widest text-slate-500 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <span>{events.length} event(s) shown · window {WINDOW_MS / 60000}min</span>
             {lastPolledAt && (
               <span className="normal-case tracking-normal text-slate-600 font-mono">

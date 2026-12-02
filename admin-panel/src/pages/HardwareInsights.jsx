@@ -60,25 +60,25 @@ export function HardwareInsights() {
 
   if (!selectedProjectId) {
     return (
-      <div className="flex flex-col items-center justify-center h-[70vh] text-slate-500 italic">
+      <div className="flex flex-col items-center justify-center h-[70vh] text-slate-500 italic px-4 text-center">
         Select a project to analyze node hardware telemetry.
       </div>
     );
   }
 
   return (
-    <div className="space-y-8 max-w-6xl mx-auto">
+    <div className="space-y-6 sm:space-y-8 max-w-6xl mx-auto">
       <div>
-        <h2 className="text-3xl font-black tracking-tight text-slate-100 flex items-center gap-3">
-          <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500 ring-1 ring-emerald-500/20 shadow-lg shadow-emerald-500/5">
+        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-100 flex items-center gap-3">
+          <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500 ring-1 ring-emerald-500/20 shadow-lg shadow-emerald-500/5 shrink-0">
             <Cpu size={24} />
           </div>
           Hardware Insights
         </h2>
-        <p className="text-slate-400 mt-2">Telemetry distribution across the active node registry.</p>
+        <p className="text-slate-400 text-sm sm:text-base mt-2">Telemetry distribution across the active node registry.</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
         <Card className="bg-slate-900/50 border-slate-800 shadow-xl">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
@@ -90,8 +90,8 @@ export function HardwareInsights() {
             {distribution.os.map(([name, count]) => (
               <div key={name} className="space-y-1.5">
                 <div className="flex justify-between text-xs font-bold">
-                  <span className="text-slate-200">{name}</span>
-                  <span className="text-slate-500">{count} Nodes</span>
+                  <span className="text-slate-200 truncate pr-4" title={name}>{name}</span>
+                  <span className="text-slate-500 shrink-0">{count} Nodes</span>
                 </div>
                 <div className="h-1.5 w-full bg-slate-950 rounded-full overflow-hidden">
                   <div 
@@ -158,7 +158,7 @@ export function HardwareInsights() {
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
          <Card className="bg-slate-900/50 border-slate-800 shadow-xl">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">

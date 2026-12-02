@@ -1,11 +1,10 @@
 # AI Handoff
 
-## Current state (2026-07-01)
+## Current state (2026-12-02)
 
-Analytics extension fully wired end-to-end: Unity client -> logEvents
+Analytics extension and mobile responsiveness pass complete: Unity client -> logEvents
 Cloud Function -> Firestore `events` subcollection -> React
-`AnalyticsDashboard` page. Backend tests 33/33 passing, admin panel Vite
-build passes. Undeployed. Firestore rules locked down but also undeployed.
+`AnalyticsDashboard` page. Admin panel Vite build verified after full mobile-responsive layout pass across all shells, panels, modals, and pages. Backend tests 33/33 (last run prior session). Undeployed. Firestore rules locked down but also undeployed.
 
 ## Modified files (this session, both repos)
 
@@ -36,6 +35,10 @@ build passes. Undeployed. Firestore rules locked down but also undeployed.
 - `Unity/unityvc-base-project/.../AnalyticsLifecycleTracker.cs` — implemented Solution C (next-boot session recovery via PlayerPrefs, 10s heartbeat, and error tracking).
 - `functions/trialService.js`, `functions/index.js` — upgraded token signing to asymmetric `RS256` (with `HS256` backward compatibility), added automatic token re-issuance on `verifyTrial` (`8888` and post-`adminExtendTrial`), and added `adminIssueOfflineLicense` (`POST /adminApi/issueOfflineLicense`).
 - `Unity/Kayunet/Assets/Modules/License Verifier - Online/Script/LicenseVerifier.cs`, `LicenseSample.cs`, `InternetChecker.cs` — implemented RSA-2048 offline signature verification, hardware/project binding, multi-path AES-256 + HMAC-SHA256 anti-clock-rollback security anchor, and `.vcreq` / `.vclic` offline activation UI.
+- `admin-panel/src/` (mobile responsiveness pass across all screens and panels):
+  - `index.css`, `components/layout/Layout.jsx`, `Sidebar.jsx`, `Header.jsx` — responsive slide-over sidebar drawer (`< lg`) with backdrop/close button, header hamburger toggle and responsive truncation, responsive Intel Feed footer, and `transform: none` end-state on `.nexus-page-unfold` so fixed modals/bars are viewport-anchored.
+  - `components/NotificationPanel.jsx`, `context/ToastContext.jsx`, `components/ui/Card.jsx`, `components/ClientDetailModal.jsx`, `components/modals/CreateProjectModal.jsx` — full-width mobile anchoring, `max-h-[90dvh]` modal scrolling, and stacked mobile key-value rows.
+  - `pages/Login.jsx`, `Dashboard.jsx`, `GlobalSearch.jsx`, `ClientRegistry.jsx`, `HardwareInsights.jsx`, `AnalyticsDashboard.jsx`, `ClientAnalytics.jsx`, `Insights.jsx`, `LiveEvents.jsx`, `IntegrationHub.jsx`, `ProjectSettings.jsx` — mobile card views for `ClientRegistry` (with shared `ClientRowActions`, mobile sort/select-all bar, and visible telemetry) and `GlobalSearch`, responsive floating batch action bar, scrollable retention table and tabs, `min-w-0` grid guards for code blocks, and non-overlapping `Login` Intel footer.
 
 ### Unity/unityvc-base-project
 

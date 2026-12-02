@@ -39,10 +39,10 @@ export function CreateProjectModal({ isOpen, onClose, onCreated }) {
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm" onClick={onClose} />
       
-      <div className="relative w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl shadow-[0_30px_60px_-12px_rgba(0,0,0,0.5)] overflow-hidden animate-in fade-in zoom-in duration-200">
-        <div className="p-6 border-b border-slate-800 flex items-center justify-between">
+      <div className="relative w-full max-w-md max-h-[90dvh] overflow-y-auto bg-slate-900 border border-slate-800 rounded-2xl shadow-[0_30px_60px_-12px_rgba(0,0,0,0.5)] animate-in fade-in zoom-in duration-200">
+        <div className="p-4 sm:p-6 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center shrink-0">
               <PlusCircle size={20} className="text-cyan-400" />
             </div>
             <div>
@@ -55,7 +55,7 @@ export function CreateProjectModal({ isOpen, onClose, onCreated }) {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-5">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-5">
           <div className="space-y-2">
             <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 flex items-center gap-2">
               <Layout size={12} /> Project Name

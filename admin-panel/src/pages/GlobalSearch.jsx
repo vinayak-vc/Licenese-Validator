@@ -73,7 +73,7 @@ export function GlobalSearch() {
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       <div>
-        <h2 className="text-2xl font-black tracking-tight text-slate-100 flex items-center gap-3">
+        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-100 flex flex-wrap items-center gap-2 sm:gap-3">
           Global Search
           <span className="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-mono uppercase tracking-widest border border-slate-700">
             All Projects
@@ -94,10 +94,10 @@ export function GlobalSearch() {
         <input
           type="text"
           autoFocus
-          placeholder="27.109.19.18 · Intel Core i9 · India · Windows 11 · SHM_Dual..."
+          placeholder="27.109.19.18 · Intel Core i9 · India · Windows 11..."
           value={query}
           onChange={e => setQuery(e.target.value)}
-          className="w-full bg-slate-950/60 border border-slate-700 rounded-xl pl-12 pr-4 py-3.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-cyan-500/30 focus:border-cyan-500/50 transition-all"
+          className="w-full bg-slate-950/60 border border-slate-700 rounded-xl pl-12 pr-24 py-3.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-cyan-500/30 focus:border-cyan-500/50 transition-all"
         />
         {query.length > 0 && query.length < 2 && (
           <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] text-slate-600 font-mono">
@@ -116,88 +116,144 @@ export function GlobalSearch() {
       )}
 
       {results.length > 0 && (
-        <div className="bg-slate-900/40 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
-          <table className="w-full text-sm text-left border-collapse">
-            <thead className="text-[10px] uppercase font-bold tracking-[0.2em] bg-slate-950/50 text-slate-500 border-b border-slate-800">
-              <tr>
-                <th className="px-5 py-4">Project</th>
-                <th className="px-5 py-4">Device</th>
-                <th className="px-5 py-4">IP</th>
-                <th className="px-5 py-4">Hardware</th>
-                <th className="px-5 py-4">Status</th>
-                <th className="px-5 py-4">Last Online</th>
-                <th className="px-5 py-4 text-right">Open</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800/50">
-              {results.map(client => {
-                const info = readSystemInfo(client.systemInfo);
-                const flag = countryToFlag(info.country);
-                const displayName = info.deviceName || client.deviceId;
+        <>
+          {/* Mobile card list */}
+          <div className="md:hidden space-y-3">
+            {results.map(client => {
+              const info = readSystemInfo(client.systemInfo);
+              const flag = countryToFlag(info.country);
+              const displayName = info.deviceName || client.deviceId;
 
-                return (
-                  <tr
-                    key={`${client.projectId}__${client.deviceId}`}
-                    onClick={() => goToClient(client)}
-                    className="group cursor-pointer hover:bg-slate-800/30 transition-colors"
-                  >
-                    <td className="px-5 py-3.5">
-                      <span className="text-[11px] font-bold text-cyan-400/80 bg-cyan-500/5 border border-cyan-500/20 rounded px-1.5 py-0.5 font-mono">
+              return (
+                <button
+                  key={`${client.projectId}__${client.deviceId}`}
+                  type="button"
+                  onClick={() => goToClient(client)}
+                  className="w-full text-left bg-slate-900/50 border border-slate-800 rounded-2xl p-4 space-y-3 hover:border-cyan-500/30 transition-colors"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0 flex-1">
+                      <span className="inline-block text-[10px] font-bold text-cyan-400/80 bg-cyan-500/5 border border-cyan-500/20 rounded px-1.5 py-0.5 font-mono mb-1.5">
                         {client.projectName || client.projectId}
                       </span>
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <div className="flex flex-col">
-                        <span className="flex items-center gap-1.5 text-slate-200 font-medium text-xs truncate max-w-[160px]">
-                          <FlagIcon flag={flag} />
-                          <span className={cn("truncate", !info.deviceName && "font-mono")} title={client.deviceId}>
-                            {displayName}
-                          </span>
+                      <div className="flex items-center gap-1.5 text-slate-200 font-bold text-sm">
+                        <FlagIcon flag={flag} />
+                        <span className={cn("truncate", !info.deviceName && "font-mono")}>
+                          {displayName}
                         </span>
-                        {info.country && (
-                          <span className="text-[10px] text-slate-500 mt-0.5">{info.country}</span>
-                        )}
                       </div>
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <span className="text-[11px] text-slate-400 font-mono">{client.ip || '—'}</span>
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <div className="flex items-center gap-2">
-                        <OsIcon os={info.os} />
-                        <div className="flex flex-col min-w-0">
-                          <span className="text-[11px] text-slate-300 truncate max-w-[160px]" title={info.cpu}>{info.cpu || '—'}</span>
-                          <span className="text-[10px] text-slate-500 truncate max-w-[160px]" title={info.gpu}>{info.gpu || '—'}</span>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <StatusPill status={client.status} />
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <span className={cn(
-                        "text-[11px] font-mono",
-                        client.lastOnline ? "text-cyan-600/70" : "text-slate-600"
-                      )}>
-                        {client.lastOnline
-                          ? formatDistanceToNow(client.lastOnline, { addSuffix: true })
-                          : 'Never'}
-                      </span>
-                    </td>
-                    <td className="px-5 py-3.5 text-right">
-                      <ExternalLink size={14} className="text-slate-600 group-hover:text-cyan-400 transition-colors ml-auto" />
-                    </td>
+                    </div>
+                    <StatusPill status={client.status} />
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-slate-400">
+                    <span>IP: {client.ip || '—'}</span>
+                    {info.country && <span className="text-slate-500">{info.country}</span>}
+                    <span className={client.lastOnline ? "text-cyan-500/80" : "text-slate-600"}>
+                      {client.lastOnline
+                        ? formatDistanceToNow(client.lastOnline, { addSuffix: true })
+                        : 'Never online'}
+                    </span>
+                  </div>
+
+                  {(info.cpu || info.gpu) && (
+                    <div className="flex items-center gap-2 pt-2 border-t border-slate-800/70 text-[11px] text-slate-400">
+                      <OsIcon os={info.os} />
+                      <span className="truncate">{[info.cpu, info.gpu].filter(Boolean).join(' · ')}</span>
+                      <ExternalLink size={13} className="text-slate-500 shrink-0 ml-auto" />
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Desktop table */}
+          <div className="hidden md:block bg-slate-900/40 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm text-left border-collapse">
+                <thead className="text-[10px] uppercase font-bold tracking-[0.2em] bg-slate-950/50 text-slate-500 border-b border-slate-800">
+                  <tr>
+                    <th className="px-5 py-4">Project</th>
+                    <th className="px-5 py-4">Device</th>
+                    <th className="px-5 py-4">IP</th>
+                    <th className="px-5 py-4">Hardware</th>
+                    <th className="px-5 py-4">Status</th>
+                    <th className="px-5 py-4">Last Online</th>
+                    <th className="px-5 py-4 text-right">Open</th>
                   </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+                </thead>
+                <tbody className="divide-y divide-slate-800/50">
+                  {results.map(client => {
+                    const info = readSystemInfo(client.systemInfo);
+                    const flag = countryToFlag(info.country);
+                    const displayName = info.deviceName || client.deviceId;
+
+                    return (
+                      <tr
+                        key={`${client.projectId}__${client.deviceId}`}
+                        onClick={() => goToClient(client)}
+                        className="group cursor-pointer hover:bg-slate-800/30 transition-colors"
+                      >
+                        <td className="px-5 py-3.5">
+                          <span className="text-[11px] font-bold text-cyan-400/80 bg-cyan-500/5 border border-cyan-500/20 rounded px-1.5 py-0.5 font-mono">
+                            {client.projectName || client.projectId}
+                          </span>
+                        </td>
+                        <td className="px-5 py-3.5">
+                          <div className="flex flex-col">
+                            <span className="flex items-center gap-1.5 text-slate-200 font-medium text-xs truncate max-w-[160px]">
+                              <FlagIcon flag={flag} />
+                              <span className={cn("truncate", !info.deviceName && "font-mono")} title={client.deviceId}>
+                                {displayName}
+                              </span>
+                            </span>
+                            {info.country && (
+                              <span className="text-[10px] text-slate-500 mt-0.5">{info.country}</span>
+                            )}
+                          </div>
+                        </td>
+                        <td className="px-5 py-3.5">
+                          <span className="text-[11px] text-slate-400 font-mono">{client.ip || '—'}</span>
+                        </td>
+                        <td className="px-5 py-3.5">
+                          <div className="flex items-center gap-2">
+                            <OsIcon os={info.os} />
+                            <div className="flex flex-col min-w-0">
+                              <span className="text-[11px] text-slate-300 truncate max-w-[160px]" title={info.cpu}>{info.cpu || '—'}</span>
+                              <span className="text-[10px] text-slate-500 truncate max-w-[160px]" title={info.gpu}>{info.gpu || '—'}</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="px-5 py-3.5">
+                          <StatusPill status={client.status} />
+                        </td>
+                        <td className="px-5 py-3.5">
+                          <span className={cn(
+                            "text-[11px] font-mono",
+                            client.lastOnline ? "text-cyan-600/70" : "text-slate-600"
+                          )}>
+                            {client.lastOnline
+                              ? formatDistanceToNow(client.lastOnline, { addSuffix: true })
+                              : 'Never'}
+                          </span>
+                        </td>
+                        <td className="px-5 py-3.5 text-right">
+                          <ExternalLink size={14} className="text-slate-600 group-hover:text-cyan-400 transition-colors ml-auto" />
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </>
       )}
 
       {/* Empty state / tips */}
       {!searched && (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 pt-4">
           {[
             { label: 'IP Address', example: '27.109.19.18', icon: '🌐' },
             { label: 'CPU / GPU', example: 'Intel Core i9', icon: '🔲' },

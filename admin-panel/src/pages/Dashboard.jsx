@@ -6,16 +6,16 @@ import { Users, AlertTriangle, ShieldCheck, Cpu, LayoutDashboard, Activity, Radi
 
 function FleetTile({ label, value, color, icon: Icon, pulse }) {
   return (
-    <div className="flex items-center gap-3 p-3 rounded-lg bg-slate-950 border border-slate-800">
+    <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 p-3 rounded-lg bg-slate-950 border border-slate-800">
       <span
-        className="flex items-center justify-center h-10 w-10 rounded-lg shrink-0"
+        className="flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-lg shrink-0"
         style={{ backgroundColor: `${color}20`, color }}
       >
         <Icon size={16} className={pulse ? 'animate-pulse' : ''} />
       </span>
       <div className="flex-1 min-w-0">
-        <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">{label}</p>
-        <p className="text-2xl font-black text-slate-100">{value.toLocaleString()}</p>
+        <p className="text-[10px] font-black uppercase tracking-widest text-slate-500 leading-tight">{label}</p>
+        <p className="text-xl sm:text-2xl font-black text-slate-100 mt-0.5">{value.toLocaleString()}</p>
       </div>
     </div>
   );
@@ -148,17 +148,17 @@ export function Dashboard() {
   }
 
   return (
-    <div className="space-y-8 max-w-7xl mx-auto">
+    <div className="space-y-6 sm:space-y-8 max-w-7xl mx-auto">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-slate-100">Project Overview</h2>
-          <p className="text-slate-400 mt-1">Real-time performance metrics for your enterprise suite.</p>
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-100">Project Overview</h2>
+          <p className="text-slate-400 text-sm sm:text-base mt-1">Real-time performance metrics for your enterprise suite.</p>
         </div>
       </div>
       
       <Card className="bg-slate-900/50 border-slate-800 shadow-xl">
-        <CardContent className="p-5">
-          <div className="flex items-center justify-between mb-4">
+        <CardContent className="p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div className="flex items-center gap-2">
               <Activity size={16} className="text-cyan-500" />
               <span className="text-xs font-black uppercase tracking-widest text-slate-400">Fleet Health (last 24h)</span>
@@ -167,7 +167,7 @@ export function Dashboard() {
               {fleet.activeInWindow} device(s) reported activity · {fleet.totalRegistered} registered
             </span>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <FleetTile label="Live Now" value={fleet.online} color="#10b981" icon={Radio} pulse={fleet.online > 0} />
             <FleetTile label="Offline (>24h)" value={fleet.offline} color="#f59e0b" icon={Radio} />
             <FleetTile label="Silent (never online)" value={fleet.silent} color="#94a3b8" icon={Users} />
@@ -176,19 +176,19 @@ export function Dashboard() {
         </CardContent>
       </Card>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         <Card className="bg-slate-900/50 border-slate-800 backdrop-blur-sm relative overflow-hidden group">
           <div className="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
             <ShieldCheck size={80} />
           </div>
-          <CardContent className="p-6">
+          <CardContent className="p-5 sm:p-6">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 ring-1 ring-emerald-500/20">
+              <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 ring-1 ring-emerald-500/20 shrink-0">
                 <ShieldCheck size={24} />
               </div>
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Active Licenses</p>
-                <h3 className="text-3xl font-black mt-1 text-slate-100 font-mono tracking-tighter">
+                <h3 className="text-2xl sm:text-3xl font-black mt-1 text-slate-100 font-mono tracking-tighter">
                   {loading ? '---' : stats.active}
                 </h3>
               </div>
@@ -200,14 +200,14 @@ export function Dashboard() {
           <div className="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
             <AlertTriangle size={80} />
           </div>
-          <CardContent className="p-6">
+          <CardContent className="p-5 sm:p-6">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-500 ring-1 ring-amber-500/20">
+              <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-500 ring-1 ring-amber-500/20 shrink-0">
                 <AlertTriangle size={24} />
               </div>
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Expiring Soon</p>
-                <h3 className="text-3xl font-black mt-1 text-slate-100 font-mono tracking-tighter">
+                <h3 className="text-2xl sm:text-3xl font-black mt-1 text-slate-100 font-mono tracking-tighter">
                   {loading ? '---' : stats.expiringSoon}
                 </h3>
               </div>
@@ -215,13 +215,13 @@ export function Dashboard() {
           </CardContent>
         </Card>
 
-        <Card className="bg-slate-900/50 border-slate-800 backdrop-blur-sm relative overflow-hidden group">
+        <Card className="bg-slate-900/50 border-slate-800 backdrop-blur-sm relative overflow-hidden group sm:col-span-2 lg:col-span-1">
           <div className="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
             <Cpu size={80} />
           </div>
-          <CardContent className="p-6">
+          <CardContent className="p-5 sm:p-6">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-500 ring-1 ring-cyan-500/20">
+              <div className="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-500 ring-1 ring-cyan-500/20 shrink-0">
                 <Cpu size={24} />
               </div>
               <div className="flex-1 min-w-0">
@@ -236,9 +236,9 @@ export function Dashboard() {
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         <Card className="bg-slate-900/50 border-slate-800">
-           <CardContent className="p-8 flex flex-col items-center justify-center min-h-[200px] text-center">
+           <CardContent className="p-6 sm:p-8 flex flex-col items-center justify-center min-h-[180px] sm:min-h-[200px] text-center">
               <div className="w-12 h-12 bg-indigo-500/10 rounded-full flex items-center justify-center text-indigo-400 mb-4">
                 <Users size={24} />
               </div>
@@ -249,7 +249,7 @@ export function Dashboard() {
         </Card>
         
         {/* Placeholder for future Charts */}
-        <Card className="bg-slate-900/30 border-slate-800 border-dashed flex flex-col items-center justify-center min-h-[200px]">
+        <Card className="bg-slate-900/30 border-slate-800 border-dashed flex flex-col items-center justify-center min-h-[160px] sm:min-h-[200px] p-6 text-center">
            <p className="text-slate-600 font-medium italic">Temporal Analytics Coming Soon</p>
         </Card>
       </div>

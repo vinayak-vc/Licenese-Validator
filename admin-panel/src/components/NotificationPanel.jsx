@@ -88,7 +88,7 @@ export function NotificationPanel({ onClose }) {
   return (
     <div
       ref={panelRef}
-      className="absolute right-0 top-full mt-3 w-80 bg-slate-950 border border-slate-800 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.6)] z-[200] overflow-hidden ring-1 ring-white/5"
+      className="fixed sm:absolute left-4 right-4 sm:left-auto sm:right-0 top-[4.5rem] sm:top-full sm:mt-3 w-auto sm:w-80 bg-slate-950 border border-slate-800 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.6)] z-[200] overflow-hidden ring-1 ring-white/5"
     >
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-slate-900/60">
@@ -119,7 +119,7 @@ export function NotificationPanel({ onClose }) {
       </div>
 
       {/* Body */}
-      <div className="max-h-[420px] overflow-y-auto">
+      <div className="max-h-[65vh] sm:max-h-[420px] overflow-y-auto">
         {notifications.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-10 px-4 text-center">
             <BellOff size={24} className="text-slate-700 mb-3" />

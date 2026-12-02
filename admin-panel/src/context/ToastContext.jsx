@@ -25,12 +25,12 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={{ addToast, removeToast }}>
       {children}
-      <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none">
+      <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 z-[300] flex flex-col gap-2 pointer-events-none sm:max-w-sm">
         {toasts.map((toast) => (
           <div
             key={toast.id}
             className={cn(
-              'pointer-events-auto flex items-center justify-between gap-4 p-4 rounded-lg border shadow-lg transition-all min-w-[300px]',
+              'pointer-events-auto flex items-center justify-between gap-4 p-3.5 sm:p-4 rounded-lg border shadow-lg transition-all w-full sm:w-auto sm:min-w-[300px]',
               {
                 'bg-slate-800 border-slate-700 text-slate-100': toast.type === 'info',
                 'bg-emerald-900/50 border-emerald-800 text-emerald-100': toast.type === 'success',

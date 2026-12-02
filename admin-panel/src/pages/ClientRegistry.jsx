@@ -93,6 +93,121 @@ function OsIcon({ os }) {
   return <TerminalSquare size={16} />;
 }
 
+function ClientRowActions({
+  client,
+  confirmRevoke,
+  setConfirmRevoke,
+  revokeReasonOpen,
+  setRevokeReasonOpen,
+  datePickerOpen,
+  onOpenDatePicker,
+  onDownloadOffline,
+  onExtend,
+  onRevoke,
+  onToggleStaff,
+}) {
+  return (
+    <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
+      <Link
+        to={`/clients/${encodeURIComponent(client.deviceId)}/analytics`}
+        title="View analytics"
+        className="h-8 w-8 inline-flex items-center justify-center rounded-md text-slate-400 hover:bg-cyan-500/10 hover:text-cyan-400 transition-colors"
+      >
+        <Activity size={14} />
+      </Link>
+
+      <Button
+        size="icon"
+        variant="ghost"
+        className="h-8 w-8 hover:bg-cyan-500/10 hover:text-cyan-400"
+        title="Download Offline License (.vclic)"
+        onClick={() => onDownloadOffline(client)}
+      >
+        <Download size={14} />
+      </Button>
+
+      <Button
+        size="icon"
+        variant="ghost"
+        className="h-8 w-8 hover:bg-amber-500/10 hover:text-amber-400"
+        title="Quick +7 Days"
+        onClick={() => onExtend(client.deviceId, 7)}
+      >
+        <Zap size={14} />
+      </Button>
+
+      <Button
+        size="icon"
+        variant="ghost"
+        className={cn(
+          "h-8 w-8 transition-all",
+          datePickerOpen === client.deviceId
+            ? "bg-emerald-500/20 text-emerald-400 ring-1 ring-emerald-500/40"
+            : "hover:bg-emerald-500/10 hover:text-emerald-500"
+        )}
+        title="Set Expiry Date"
+        onClick={() => onOpenDatePicker(client.deviceId)}
+      >
+        <Calendar size={14} />
+      </Button>
+
+      <div className="relative">
+        <Button
+          size="icon"
+          variant="ghost"
+          className={cn(
+            "h-8 w-8 transition-all",
+            confirmRevoke === client.deviceId ? "bg-red-500 text-white hover:bg-red-600 scale-110" : "hover:bg-red-500/10 hover:text-red-500"
+          )}
+          title="Revoke License"
+          onClick={() => {
+            if (confirmRevoke === client.deviceId) setRevokeReasonOpen(client.deviceId);
+            else {
+              setConfirmRevoke(client.deviceId);
+              setTimeout(() => setConfirmRevoke(null), 3000);
+            }
+          }}
+        >
+          <Trash2 size={14} />
+        </Button>
+
+        {revokeReasonOpen === client.deviceId && (
+          <div className="absolute right-0 bottom-full mb-2 w-48 bg-slate-950 border border-slate-800 rounded-xl shadow-2xl z-50 p-2 overflow-hidden ring-1 ring-white/10">
+            <p className="text-[9px] font-black uppercase tracking-widest text-slate-500 mb-2 px-2">Revocation Reason</p>
+            {['Time Tampering', 'Leaked Key', 'Manual Override'].map(reason => (
+              <button
+                key={reason}
+                onClick={() => onRevoke(client.deviceId, reason)}
+                className="w-full text-left px-3 py-1.5 text-[11px] font-medium text-slate-300 hover:bg-red-500/10 hover:text-red-400 rounded-md transition-colors"
+              >
+                {reason}
+              </button>
+            ))}
+            <div className="border-t border-slate-800 mt-2 pt-1">
+              <button
+                onClick={() => setRevokeReasonOpen(null)}
+                className="w-full text-center py-1 text-[9px] font-bold text-slate-500 hover:text-slate-300"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <Button
+        size="icon"
+        variant="ghost"
+        className="h-8 w-8 hover:bg-slate-800"
+        title={client.isStaff ? "Demote from Staff" : "Promote to Staff"}
+        onClick={() => onToggleStaff(client)}
+      >
+        {client.isStaff ? <UserMinus size={14} /> : <UserCheck size={14} />}
+      </Button>
+    </div>
+  );
+}
+
 export function ClientRegistry() {
   const { selectedProjectId } = useProject();
   const { addToast } = useToast();
@@ -333,17 +448,30 @@ export function ClientRegistry() {
 
   if (!selectedProjectId) {
     return (
-      <div className="flex flex-col items-center justify-center h-[70vh] text-slate-500 italic">
+      <div className="flex flex-col items-center justify-center h-[70vh] text-slate-500 italic px-4 text-center">
         Select a project to unlock registry insights.
       </div>
     );
   }
 
+  const handleOpenDatePicker = (deviceId) => {
+    setDatePickerDate('');
+    setDatePickerOpen(deviceId);
+    setRevokeReasonOpen(null);
+    setConfirmRevoke(null);
+  };
+
+  const handleToggleStaff = (client) => {
+    const next = clients.map(c => c.deviceId === client.deviceId ? { ...c, isStaff: !c.isStaff } : c);
+    setClients(next);
+    addToast(`${client.deviceId} staff status toggled.`, 'info');
+  };
+
   return (
-    <div className="space-y-6 relative pb-20">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="space-y-6 relative pb-24">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-black tracking-tight text-slate-100 flex items-center gap-3">
+          <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-100 flex flex-wrap items-center gap-2 sm:gap-3">
             Client Registry
             <span className="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-mono uppercase tracking-widest border border-slate-700">
               {clients.length} Total
@@ -352,11 +480,11 @@ export function ClientRegistry() {
           <p className="text-slate-400 text-sm mt-1">Manage and audit cross-platform online & offline trial licenses.</p>
         </div>
         
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 w-full lg:w-auto">
           <Button
             type="button"
             variant="secondary"
-            className="gap-2 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30"
+            className="gap-2 justify-center bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 w-full sm:w-auto"
             onClick={() => {
               setOfflineRequestData(null);
               setOfflineRequestFileName('');
@@ -368,18 +496,18 @@ export function ClientRegistry() {
             <Key size={14} />
             Offline License (.vcreq)
           </Button>
-          <form onSubmit={(e) => { e.preventDefault(); loadClients(); }} className="flex gap-2">
-            <div className="relative group">
+          <form onSubmit={(e) => { e.preventDefault(); loadClients(); }} className="flex gap-2 w-full sm:w-auto">
+            <div className="relative group flex-1 sm:flex-none min-w-0">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-cyan-500 transition-colors" />
               <input
                 type="text"
                 placeholder="Search ID / IP..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="bg-slate-950/50 border border-slate-800 rounded-lg pl-9 pr-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500/50 transition-all w-64"
+                className="bg-slate-950/50 border border-slate-800 rounded-lg pl-9 pr-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500/50 transition-all w-full sm:w-64"
               />
             </div>
-            <Button type="submit" variant="secondary" className="gap-2">
+            <Button type="submit" variant="secondary" className="gap-2 shrink-0">
               <Filter size={14} />
               Filter
             </Button>
@@ -387,12 +515,169 @@ export function ClientRegistry() {
         </div>
       </div>
 
-      <div className="bg-slate-900/40 border border-slate-800 rounded-2xl overflow-visible shadow-2xl">
+      {/* Mobile card list */}
+      <div className="md:hidden space-y-3">
+        <div className="flex items-center justify-between gap-2 px-4 py-2.5 bg-slate-900/50 border border-slate-800 rounded-xl">
+          <label className="flex items-center gap-2.5 text-xs font-bold text-slate-300 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={clients.length > 0 && selectedRows.size === clients.length}
+              onChange={toggleAll}
+              className="rounded border-slate-800 bg-slate-950 text-cyan-600 focus:ring-cyan-500/20"
+            />
+            Select All
+          </label>
+          <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400">
+            <span>Sort:</span>
+            <select
+              value={sort.col ? `${sort.col}:${sort.dir}` : ''}
+              onChange={(e) => {
+                const val = e.target.value;
+                if (!val) setSort({ col: null, dir: 'asc' });
+                else {
+                  const [col, dir] = val.split(':');
+                  setSort({ col, dir });
+                }
+              }}
+              className="bg-slate-950 border border-slate-800 rounded px-2 py-1 text-[11px] text-slate-200 focus:outline-none"
+            >
+              <option value="">Default</option>
+              <option value="lastOnline:desc">Last Online (Newest)</option>
+              <option value="lastOnline:asc">Last Online (Oldest)</option>
+              <option value="status:asc">Status</option>
+              <option value="trialEnd:asc">Expiry (Soonest)</option>
+              <option value="trialEnd:desc">Expiry (Latest)</option>
+            </select>
+          </div>
+        </div>
+
+        {loading ? (
+          <div className="bg-slate-900/40 border border-slate-800 rounded-2xl px-6 py-12 text-center text-slate-500 animate-pulse font-medium tracking-wide italic text-sm">
+            Accessing Central Repository...
+          </div>
+        ) : clients.length === 0 ? (
+          <div className="bg-slate-900/40 border border-slate-800 rounded-2xl px-6 py-12 text-center text-slate-500 font-medium text-sm">
+            No registry entries found for this project.
+          </div>
+        ) : (() => {
+          const now = getServerTime();
+          return sortedClients.map((client) => {
+            const trialEndMs = Number(client.trialEnd || 0);
+            const isSelected = selectedRows.has(client.deviceId);
+            const hasCollision = ipCollisions[client.ip];
+            const info = readSystemInfo(client.systemInfo);
+            const flag = countryToFlag(info.country);
+            const displayName = info.deviceName || client.deviceId;
+            const relativeTime = trialEndMs > now
+              ? `Expires in ${formatDistanceToNow(trialEndMs)}`
+              : `Expired ${formatDistanceToNow(trialEndMs)} ago`;
+
+            return (
+              <div
+                key={client.deviceId}
+                onClick={() => setDetailClient(client)}
+                className={cn(
+                  "bg-slate-900/50 border rounded-2xl p-4 space-y-3 transition-colors cursor-pointer",
+                  isSelected ? "border-cyan-500/40 bg-cyan-500/5" : "border-slate-800 hover:border-slate-700",
+                  client.isStaff && "opacity-50 grayscale-[0.4]"
+                )}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                    <div className="pt-0.5" onClick={(e) => e.stopPropagation()}>
+                      <input
+                        type="checkbox"
+                        checked={isSelected}
+                        onChange={() => toggleRow(client.deviceId)}
+                        className="rounded border-slate-800 bg-slate-950 text-cyan-600 focus:ring-cyan-500/20"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5 text-slate-200 font-bold text-sm">
+                        <FlagIcon flag={flag} />
+                        <span className={cn("truncate", !info.deviceName && "font-mono")}>
+                          {displayName}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1 text-[10px] font-mono text-slate-500">
+                        <span>IP: {client.ip || '---.---.---.---'}</span>
+                        <span
+                          className={cn(
+                            client.lastOnline
+                              ? client.deviceId === latestOnlineDeviceId
+                                ? "text-cyan-400 font-bold"
+                                : "text-cyan-600/80"
+                              : "text-slate-600"
+                          )}
+                        >
+                          · {client.lastOnline ? formatDistanceToNow(client.lastOnline, { addSuffix: true }) : 'Never'}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="shrink-0">
+                    <StatusPill status={client.status} trialEnd={trialEndMs} />
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <div className="flex items-center gap-2 text-slate-400 min-w-0 flex-1">
+                    <OsIcon os={info.os} />
+                    <span className="truncate">
+                      {[info.os, info.cpu, info.gpu].filter(Boolean).join(' · ') || 'No telemetry'}
+                    </span>
+                  </div>
+                  <ClientSparkline projectId={selectedProjectId} deviceId={client.deviceId} />
+                </div>
+
+                {hasCollision && (
+                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[10px] font-bold">
+                    <ShieldAlert size={11} />
+                    IP COLLISION: {ipCollisions[client.ip]} Nodes
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-slate-800/70">
+                  <div className="flex flex-col">
+                    <span className={cn(
+                      "text-xs font-medium",
+                      trialEndMs > now ? "text-slate-300" : "text-red-400/80"
+                    )}>
+                      {relativeTime}
+                    </span>
+                    <span className="text-[10px] text-slate-600 font-mono">
+                      {new Date(trialEndMs).toLocaleDateString()}
+                    </span>
+                  </div>
+                  <div onClick={(e) => e.stopPropagation()}>
+                    <ClientRowActions
+                      client={client}
+                      confirmRevoke={confirmRevoke}
+                      setConfirmRevoke={setConfirmRevoke}
+                      revokeReasonOpen={revokeReasonOpen}
+                      setRevokeReasonOpen={setRevokeReasonOpen}
+                      datePickerOpen={datePickerOpen}
+                      onOpenDatePicker={handleOpenDatePicker}
+                      onDownloadOffline={handleDownloadOfflineLicense}
+                      onExtend={handleExtend}
+                      onRevoke={handleRevoke}
+                      onToggleStaff={handleToggleStaff}
+                    />
+                  </div>
+                </div>
+              </div>
+            );
+          });
+        })()}
+      </div>
+
+      {/* Desktop table */}
+      <div className="hidden md:block bg-slate-900/40 border border-slate-800 rounded-2xl overflow-visible shadow-2xl">
         <div className="overflow-x-auto">
           <table className="w-full text-sm text-left border-collapse">
             <thead className="text-[10px] uppercase font-bold tracking-[0.2em] bg-slate-950/50 text-slate-500 border-b border-slate-800">
               <tr>
-                <th className="px-6 py-5 w-4">
+                <th className="px-4 lg:px-6 py-5 w-4">
                   <input 
                     type="checkbox" 
                     checked={clients.length > 0 && selectedRows.size === clients.length}
@@ -400,26 +685,26 @@ export function ClientRegistry() {
                     className="rounded border-slate-800 bg-slate-950 text-cyan-600 focus:ring-cyan-500/20"
                   />
                 </th>
-                <th className="px-6 py-5">
+                <th className="px-4 lg:px-6 py-5">
                   <button onClick={() => toggleSort('lastOnline')} className="flex items-center gap-1 hover:text-slate-300 transition-colors">
                     Node Identity
                     {sort.col === 'lastOnline' ? (sort.dir === 'asc' ? <ChevronUp size={11} className="text-cyan-400" /> : <ChevronDown size={11} className="text-cyan-400" />) : <ChevronsUpDown size={11} className="text-slate-600" />}
                   </button>
                 </th>
-                <th className="px-6 py-5">
+                <th className="px-4 lg:px-6 py-5">
                   <button onClick={() => toggleSort('status')} className="flex items-center gap-1 hover:text-slate-300 transition-colors">
                     Status
                     {sort.col === 'status' ? (sort.dir === 'asc' ? <ChevronUp size={11} className="text-cyan-400" /> : <ChevronDown size={11} className="text-cyan-400" />) : <ChevronsUpDown size={11} className="text-slate-600" />}
                   </button>
                 </th>
-                <th className="px-6 py-5 text-center">Hardware</th>
-                <th className="px-6 py-5">
+                <th className="px-4 lg:px-6 py-5 text-center">Hardware</th>
+                <th className="px-4 lg:px-6 py-5">
                   <button onClick={() => toggleSort('trialEnd')} className="flex items-center gap-1 hover:text-slate-300 transition-colors">
                     Chronology
                     {sort.col === 'trialEnd' ? (sort.dir === 'asc' ? <ChevronUp size={11} className="text-cyan-400" /> : <ChevronDown size={11} className="text-cyan-400" />) : <ChevronsUpDown size={11} className="text-slate-600" />}
                   </button>
                 </th>
-                <th className="px-6 py-5 text-right">Directives</th>
+                <th className="px-4 lg:px-6 py-5 text-right">Directives</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/50">
@@ -460,7 +745,7 @@ export function ClientRegistry() {
                         (datePickerOpen === client.deviceId || revokeReasonOpen === client.deviceId) && "relative z-[50]"
                       )}
                     >
-                      <td className="px-6 py-4" onClick={(e) => e.stopPropagation()}>
+                      <td className="px-4 lg:px-6 py-4" onClick={(e) => e.stopPropagation()}>
                         <input
                           type="checkbox"
                           checked={isSelected}
@@ -468,7 +753,7 @@ export function ClientRegistry() {
                           className="rounded border-slate-800 bg-slate-950 text-cyan-600 focus:ring-cyan-500/20"
                         />
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="px-4 lg:px-6 py-4">
                         <div className="flex flex-col">
                           <span className="flex items-center gap-1.5 text-slate-200 font-bold tracking-tight truncate max-w-[180px]" title={info.deviceName ? `${info.deviceName} • ${client.deviceId}` : client.deviceId}>
                             <FlagIcon flag={flag} />
@@ -505,10 +790,10 @@ export function ClientRegistry() {
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="px-4 lg:px-6 py-4">
                         <StatusPill status={client.status} trialEnd={trialEndMs} />
                       </td>
-                      <td className="px-6 py-4 relative overflow-visible">
+                      <td className="px-4 lg:px-6 py-4 relative overflow-visible">
                         <div className="flex justify-center">
                           <div className="relative group/hw inline-flex items-center text-slate-500 hover:text-cyan-400 transition-colors p-2 rounded-lg hover:bg-cyan-500/5 ring-1 ring-transparent hover:ring-cyan-500/20 cursor-help">
                             <OsIcon os={info.os} />
@@ -544,7 +829,7 @@ export function ClientRegistry() {
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="px-4 lg:px-6 py-4">
                         <div className="flex flex-col">
                           <span className={cn(
                             "text-xs font-medium tracking-tight",
@@ -557,119 +842,20 @@ export function ClientRegistry() {
                           </span>
                         </div>
                       </td>
-                      <td className="px-6 py-4 text-right" onClick={(e) => e.stopPropagation()}>
-                        <div className="flex items-center justify-end gap-2">
-                          {/* Per-client analytics */}
-                          <Link
-                            to={`/clients/${encodeURIComponent(client.deviceId)}/analytics`}
-                            title="View analytics"
-                            className="h-8 w-8 inline-flex items-center justify-center rounded-md text-slate-400 hover:bg-cyan-500/10 hover:text-cyan-400 transition-colors"
-                          >
-                            <Activity size={14} />
-                          </Link>
-
-                          {/* Download signed offline license (.vclic) */}
-                          <Button
-                            size="icon"
-                            variant="ghost"
-                            className="h-8 w-8 hover:bg-cyan-500/10 hover:text-cyan-400"
-                            title="Download Offline License (.vclic)"
-                            onClick={() => handleDownloadOfflineLicense(client)}
-                          >
-                            <Download size={14} />
-                          </Button>
-
-                          {/* Quick +7 days */}
-                          <Button
-                            size="icon"
-                            variant="ghost"
-                            className="h-8 w-8 hover:bg-amber-500/10 hover:text-amber-400"
-                            title="Quick +7 Days"
-                            onClick={() => handleExtend(client.deviceId, 7)}
-                          >
-                            <Zap size={14} />
-                          </Button>
-
-                          {/* Calendar: opens full-screen date picker modal */}
-                          <Button
-                            size="icon"
-                            variant="ghost"
-                            className={cn(
-                              "h-8 w-8 transition-all",
-                              datePickerOpen === client.deviceId
-                                ? "bg-emerald-500/20 text-emerald-400 ring-1 ring-emerald-500/40"
-                                : "hover:bg-emerald-500/10 hover:text-emerald-500"
-                            )}
-                            title="Set Expiry Date"
-                            onClick={() => {
-                              setDatePickerDate('');
-                              setDatePickerOpen(client.deviceId);
-                              setRevokeReasonOpen(null);
-                              setConfirmRevoke(null);
-                            }}
-                          >
-                            <Calendar size={14} />
-                          </Button>
-                          
-                          <div className="relative">
-                            <Button
-                              size="icon"
-                              variant="ghost"
-                              className={cn(
-                                "h-8 w-8 transition-all",
-                                confirmRevoke === client.deviceId ? "bg-red-500 text-white hover:bg-red-600 scale-110" : "hover:bg-red-500/10 hover:text-red-500"
-                              )}
-                              onClick={() => {
-                                setDatePickerOpen(null);
-                                if (confirmRevoke === client.deviceId) setRevokeReasonOpen(client.deviceId);
-                                else {
-                                  setConfirmRevoke(client.deviceId);
-                                  setTimeout(() => setConfirmRevoke(null), 3000);
-                                }
-                              }}
-                            >
-                              <Trash2 size={14} />
-                            </Button>
-                            
-                            {revokeReasonOpen === client.deviceId && (
-                              <div className="absolute right-0 bottom-full mb-2 w-48 bg-slate-950 border border-slate-800 rounded-xl shadow-2xl z-50 p-2 overflow-hidden ring-1 ring-white/10">
-                                <p className="text-[9px] font-black uppercase tracking-widest text-slate-500 mb-2 px-2">Revocation Reason</p>
-                                {['Time Tampering', 'Leaked Key', 'Manual Override'].map(reason => (
-                                  <button
-                                    key={reason}
-                                    onClick={() => handleRevoke(client.deviceId, reason)}
-                                    className="w-full text-left px-3 py-1.5 text-[11px] font-medium text-slate-300 hover:bg-red-500/10 hover:text-red-400 rounded-md transition-colors"
-                                  >
-                                    {reason}
-                                  </button>
-                                ))}
-                                <div className="border-t border-slate-800 mt-2 pt-1">
-                                  <button 
-                                    onClick={() => setRevokeReasonOpen(null)}
-                                    className="w-full text-center py-1 text-[9px] font-bold text-slate-500 hover:text-slate-300"
-                                  >
-                                    Cancel
-                                  </button>
-                                </div>
-                              </div>
-                            )}
-                          </div>
-
-                          <Button 
-                            size="icon" 
-                            variant="ghost" 
-                            className="h-8 w-8 hover:bg-slate-800"
-                            title={client.isStaff ? "Demote from Staff" : "Promote to Staff"}
-                            onClick={() => {
-                              // Local simulation of staff toggle
-                              const next = clients.map(c => c.deviceId === client.deviceId ? { ...c, isStaff: !c.isStaff } : c);
-                              setClients(next);
-                              addToast(`${client.deviceId} staff status toggled.`, 'info');
-                            }}
-                          >
-                            {client.isStaff ? <UserMinus size={14} /> : <UserCheck size={14} />}
-                          </Button>
-                        </div>
+                      <td className="px-4 lg:px-6 py-4 text-right" onClick={(e) => e.stopPropagation()}>
+                        <ClientRowActions
+                          client={client}
+                          confirmRevoke={confirmRevoke}
+                          setConfirmRevoke={setConfirmRevoke}
+                          revokeReasonOpen={revokeReasonOpen}
+                          setRevokeReasonOpen={setRevokeReasonOpen}
+                          datePickerOpen={datePickerOpen}
+                          onOpenDatePicker={handleOpenDatePicker}
+                          onDownloadOffline={handleDownloadOfflineLicense}
+                          onExtend={handleExtend}
+                          onRevoke={handleRevoke}
+                          onToggleStaff={handleToggleStaff}
+                        />
                       </td>
                     </tr>
                   );
@@ -682,20 +868,28 @@ export function ClientRegistry() {
 
       {/* Floating Batch Action Bar */}
       {selectedRows.size > 0 && (
-        <div className="fixed bottom-8 left-1/2 -translate-x-1/2 w-max bg-slate-950 border border-slate-800 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-[60] p-2 flex items-center gap-2 animate-in slide-in-from-bottom-8 duration-300 ring-1 ring-cyan-500/20">
-          <div className="px-4 py-2 border-r border-slate-800 flex items-center gap-3">
-             <div className="w-6 h-6 rounded-full bg-cyan-500 text-slate-950 flex items-center justify-center text-[10px] font-black">
-                {selectedRows.size}
+        <div className="fixed bottom-3 sm:bottom-8 left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-max max-w-[calc(100vw-1.5rem)] bg-slate-950 border border-slate-800 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-[60] p-2.5 sm:p-2 flex flex-col sm:flex-row sm:items-center gap-2 animate-in slide-in-from-bottom-8 duration-300 ring-1 ring-cyan-500/20">
+          <div className="px-2 sm:px-4 pb-2 sm:pb-0 sm:py-2 border-b sm:border-b-0 sm:border-r border-slate-800 flex items-center justify-between sm:justify-start gap-3">
+             <div className="flex items-center gap-2.5">
+               <div className="w-6 h-6 rounded-full bg-cyan-500 text-slate-950 flex items-center justify-center text-[10px] font-black">
+                  {selectedRows.size}
+               </div>
+               <span className="text-xs font-bold text-slate-300 uppercase tracking-widest">Active Selections</span>
              </div>
-             <span className="text-xs font-bold text-slate-300 uppercase tracking-widest">Active Selections</span>
+             <button 
+               className="sm:hidden text-[10px] font-bold text-slate-500 hover:text-slate-300 px-2 uppercase tracking-tighter"
+               onClick={() => setSelectedRows(new Set())}
+             >
+               Clear
+             </button>
           </div>
           
-          <div className="flex items-center gap-1 p-1">
-            <Button variant="ghost" size="sm" className="h-9 gap-2 text-emerald-400 hover:bg-emerald-500/10" onClick={handleBatchExtend}>
+          <div className="flex flex-wrap items-center justify-between sm:justify-start gap-1 sm:p-1">
+            <Button variant="ghost" size="sm" className="h-9 gap-1.5 sm:gap-2 text-xs sm:text-sm text-emerald-400 hover:bg-emerald-500/10" onClick={handleBatchExtend}>
                <Calendar size={14} />
                Extend +7d
             </Button>
-            <Button variant="ghost" size="sm" className="h-9 gap-2 text-red-400 hover:bg-red-500/10" onClick={() => {
+            <Button variant="ghost" size="sm" className="h-9 gap-1.5 sm:gap-2 text-xs sm:text-sm text-red-400 hover:bg-red-500/10" onClick={() => {
               if (confirm("Revoke selected trials?")) {
                  Promise.all(Array.from(selectedRows).map(id => api.revokeTrial({ projectId: selectedProjectId, deviceId: id })))
                   .then(() => { addToast(`Revoked ${selectedRows.size} trials`, 'success'); loadClients(); });
@@ -704,13 +898,13 @@ export function ClientRegistry() {
                <Trash2 size={14} />
                Revoke Batch
             </Button>
-            <div className="w-px h-6 bg-slate-800 mx-2" />
-            <Button variant="ghost" size="sm" className="h-9 gap-2 text-slate-300 hover:bg-slate-800" onClick={handleExport}>
+            <div className="hidden sm:block w-px h-6 bg-slate-800 mx-2" />
+            <Button variant="ghost" size="sm" className="h-9 gap-1.5 sm:gap-2 text-xs sm:text-sm text-slate-300 hover:bg-slate-800" onClick={handleExport}>
                <Download size={14} />
                Export CSV
             </Button>
             <button 
-              className="ml-2 text-[10px] font-bold text-slate-500 hover:text-slate-300 px-3 uppercase tracking-tighter"
+              className="hidden sm:inline-block ml-2 text-[10px] font-bold text-slate-500 hover:text-slate-300 px-3 uppercase tracking-tighter"
               onClick={() => setSelectedRows(new Set())}
             >
               Clear
@@ -741,14 +935,14 @@ export function ClientRegistry() {
         const close = () => { setDatePickerOpen(null); setDatePickerDate(''); };
         return (
           <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200"
             onClick={close}
           >
             <div
-              className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl ring-1 ring-white/10 overflow-hidden animate-in zoom-in-95 duration-200"
+              className="w-full max-w-md max-h-[90dvh] overflow-y-auto bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl ring-1 ring-white/10 animate-in zoom-in-95 duration-200"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-start justify-between px-6 py-5 border-b border-slate-800 bg-slate-950/50">
+              <div className="flex items-start justify-between px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-800 bg-slate-950/50">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 text-emerald-400 mb-1">
                     <Calendar size={16} />
@@ -767,7 +961,7 @@ export function ClientRegistry() {
                 </button>
               </div>
 
-              <div className="px-6 py-5 space-y-5">
+              <div className="px-4 sm:px-6 py-4 sm:py-5 space-y-5">
                 <div>
                   <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Quick Presets</p>
                   <div className="grid grid-cols-2 gap-2">
@@ -824,14 +1018,14 @@ export function ClientRegistry() {
         const parsedInfo = offlineRequestData?.systemInfo ? readSystemInfo(offlineRequestData.systemInfo) : null;
         return (
           <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200"
             onClick={() => !offlineIssuing && setOfflineModalOpen(false)}
           >
             <div
-              className="w-full max-w-lg bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl ring-1 ring-white/10 overflow-hidden animate-in zoom-in-95 duration-200"
+              className="w-full max-w-lg max-h-[90dvh] overflow-y-auto bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl ring-1 ring-white/10 animate-in zoom-in-95 duration-200"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-start justify-between px-6 py-5 border-b border-slate-800 bg-slate-950/50">
+              <div className="flex items-start justify-between px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-800 bg-slate-950/50">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 text-cyan-400 mb-1">
                     <Key size={16} />
@@ -850,14 +1044,14 @@ export function ClientRegistry() {
                 </button>
               </div>
 
-              <div className="px-6 py-5 space-y-5">
+              <div className="px-4 sm:px-6 py-4 sm:py-5 space-y-5">
                 <div>
                   <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">
                     1. Upload Device Activation Request (.vcreq)
                   </p>
-                  <label className="flex flex-col items-center justify-center gap-2 p-4 rounded-xl border border-dashed border-slate-700 hover:border-cyan-500/50 bg-slate-950/60 cursor-pointer transition-colors">
+                  <label className="flex flex-col items-center justify-center gap-2 p-4 rounded-xl border border-dashed border-slate-700 hover:border-cyan-500/50 bg-slate-950/60 cursor-pointer transition-colors text-center">
                     <Upload size={18} className="text-cyan-400" />
-                    <span className="text-xs font-medium text-slate-300">
+                    <span className="text-xs font-medium text-slate-300 break-all">
                       {offlineRequestFileName || 'Click to select .vcreq file exported from Unity'}
                     </span>
                     <input
@@ -912,7 +1106,7 @@ export function ClientRegistry() {
                   <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">
                     3. License Validity Duration (Days)
                   </p>
-                  <div className="grid grid-cols-4 gap-2 mb-2.5">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2.5">
                     {[
                       { label: '7 Days', days: 7 },
                       { label: '30 Days', days: 30 },

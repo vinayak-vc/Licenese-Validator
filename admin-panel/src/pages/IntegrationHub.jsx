@@ -21,8 +21,8 @@ function CodeBlock({ language, code }) {
           {copied ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
         </Button>
       </div>
-      <pre className="p-5 rounded-xl bg-slate-950 border border-slate-800 overflow-x-auto">
-        <code className="text-[13px] font-mono text-slate-300 leading-relaxed">{code}</code>
+      <pre className="p-4 sm:p-5 pr-12 rounded-xl bg-slate-950 border border-slate-800 overflow-x-auto max-w-full">
+        <code className="text-xs sm:text-[13px] font-mono text-slate-300 leading-relaxed">{code}</code>
       </pre>
     </div>
   );
@@ -90,31 +90,31 @@ print(response.json())`;
   };
 
   return (
-    <div className="space-y-8 max-w-5xl mx-auto">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div className="space-y-6 sm:space-y-8 max-w-5xl mx-auto">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
         <div>
-          <h2 className="text-3xl font-black tracking-tight text-slate-100 flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-500 ring-1 ring-cyan-500/20 shadow-lg shadow-cyan-500/5">
+          <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-100 flex items-center gap-3">
+            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-500 ring-1 ring-cyan-500/20 shadow-lg shadow-cyan-500/5 shrink-0">
               <TerminalSquare size={24} />
             </div>
             Integration Hub
           </h2>
-          <p className="text-slate-400 mt-2">Enterprise-grade automation snippets and developer debug tools.</p>
+          <p className="text-slate-400 text-sm sm:text-base mt-2">Enterprise-grade automation snippets and developer debug tools.</p>
         </div>
         
-        <div className="flex items-center gap-4 bg-slate-900/50 p-1.5 rounded-2xl border border-slate-800 pr-4">
-           <div className="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+        <div className="flex items-center gap-3 sm:gap-4 bg-slate-900/50 p-2 sm:p-1.5 rounded-2xl border border-slate-800 pr-4 w-full md:w-auto min-w-0">
+           <div className="bg-slate-950 p-2.5 rounded-xl border border-slate-800 shrink-0">
               <ShieldCheck size={18} className="text-emerald-500" />
            </div>
-           <div>
+           <div className="min-w-0 flex-1">
               <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">API Gateway Key</p>
-              <div className="flex items-center gap-3">
-                <code className="text-sm font-mono text-cyan-400 font-bold">
+              <div className="flex items-center gap-3 min-w-0">
+                <code className="text-xs sm:text-sm font-mono text-cyan-400 font-bold truncate min-w-0 flex-1">
                    {showKey ? projectApiKey : '••••••••••••••••••••'}
                 </code>
                 <button 
                   onClick={() => setShowKey(!showKey)}
-                  className="text-slate-500 hover:text-slate-300 transition-colors"
+                  className="text-slate-500 hover:text-slate-300 transition-colors shrink-0"
                 >
                   {showKey ? <EyeOff size={14} /> : <Eye size={14} />}
                 </button>
@@ -123,24 +123,24 @@ print(response.json())`;
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-8">
-          <Card className="bg-slate-900/50 border-slate-800 border-none shadow-2xl">
-            <CardHeader className="flex flex-row items-center justify-between pb-4 border-b border-slate-800/50 mx-6 px-0">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="lg:col-span-2 space-y-6 sm:space-y-8 min-w-0">
+          <Card className="bg-slate-900/50 border-slate-800 border-none shadow-2xl min-w-0 overflow-hidden">
+            <CardHeader className="flex flex-row items-center justify-between pb-4 border-b border-slate-800/50 mx-4 sm:mx-6 px-0">
               <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-400">cURL Validation</CardTitle>
               <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300">SH / BASH</span>
             </CardHeader>
-            <CardContent className="p-6">
+            <CardContent className="p-4 sm:p-6">
               <CodeBlock language="bash" code={curlVerify} />
             </CardContent>
           </Card>
 
-          <Card className="bg-slate-900/50 border-slate-800 border-none shadow-2xl">
-            <CardHeader className="flex flex-row items-center justify-between pb-4 border-b border-slate-800/50 mx-6 px-0">
+          <Card className="bg-slate-900/50 border-slate-800 border-none shadow-2xl min-w-0 overflow-hidden">
+            <CardHeader className="flex flex-row items-center justify-between pb-4 border-b border-slate-800/50 mx-4 sm:mx-6 px-0">
               <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-400">Python Implementation</CardTitle>
               <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300">PY 3.10+</span>
             </CardHeader>
-            <CardContent className="p-6">
+            <CardContent className="p-4 sm:p-6">
               <CodeBlock language="python" code={pythonVerify} />
             </CardContent>
           </Card>

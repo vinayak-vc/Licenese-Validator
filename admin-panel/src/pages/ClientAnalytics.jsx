@@ -67,15 +67,15 @@ function SessionsList({ sessions }) {
                   onClick={() => toggle(session.id)}
                   className="w-full flex items-center gap-3 px-3 py-2 hover:bg-slate-800/50 text-left"
                 >
-                  {expanded ? <ChevronDown size={14} className="text-slate-500" /> : <ChevronRight size={14} className="text-slate-500" />}
+                  {expanded ? <ChevronDown size={14} className="text-slate-500 shrink-0" /> : <ChevronRight size={14} className="text-slate-500 shrink-0" />}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       {session.cleanClose ? (
-                        <CheckCircle2 size={12} className="text-emerald-500" />
+                        <CheckCircle2 size={12} className="text-emerald-500 shrink-0" />
                       ) : (
-                        <AlertOctagon size={12} className="text-amber-500" />
+                        <AlertOctagon size={12} className="text-amber-500 shrink-0" />
                       )}
-                      <span className="text-xs font-bold text-slate-200">{startLabel}</span>
+                      <span className="text-xs font-bold text-slate-200 truncate">{startLabel}</span>
                     </div>
                     <div className="text-[10px] text-slate-500 mt-0.5 flex gap-3 flex-wrap">
                       <span>{durLabel} long</span>
@@ -207,7 +207,7 @@ export function ClientAnalytics() {
 
   if (!selectedProjectId) {
     return (
-      <div className="flex flex-col items-center justify-center h-[70vh] text-slate-500 italic">
+      <div className="flex flex-col items-center justify-center h-[70vh] text-slate-500 italic px-4 text-center">
         Select a project first.
       </div>
     );
@@ -215,25 +215,25 @@ export function ClientAnalytics() {
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto">
-      <div className="flex items-center justify-between gap-4">
-        <div>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="min-w-0">
           <Link
             to="/clients"
             className="inline-flex items-center gap-2 text-xs text-slate-500 hover:text-cyan-400 mb-3"
           >
             <ArrowLeft size={12} /> Back to Client Registry
           </Link>
-          <h2 className="text-2xl font-black tracking-tight text-slate-100 flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-500 ring-1 ring-cyan-500/20">
+          <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-100 flex items-center gap-3">
+            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-500 ring-1 ring-cyan-500/20 shrink-0">
               <Activity size={20} />
             </div>
             Client Analytics
           </h2>
           <p className="text-slate-500 text-xs mt-1 font-mono break-all">{deviceId}</p>
-          {project && <p className="text-slate-400 mt-1">{project.name}</p>}
+          {project && <p className="text-slate-400 mt-1 text-sm">{project.name}</p>}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
           <button
             onClick={handleExportCsv}
             disabled={events.length === 0}
@@ -255,7 +255,7 @@ export function ClientAnalytics() {
 
       {loading && <p className="text-xs text-slate-500 italic">Loading...</p>}
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <Card className="bg-slate-900/50 border-slate-800">
           <CardHeader className="pb-2">
             <CardTitle className="text-[10px] font-black uppercase tracking-widest text-slate-500">Last Seen</CardTitle>
@@ -298,8 +298,8 @@ export function ClientAnalytics() {
 
       <SessionsList sessions={sessions} />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="bg-slate-900/50 border-slate-800 md:col-span-2">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <Card className="bg-slate-900/50 border-slate-800 lg:col-span-2">
           <CardHeader>
             <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
               <Clock size={14} className="text-cyan-500" /> Event Timeline

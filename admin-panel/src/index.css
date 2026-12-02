@@ -70,9 +70,9 @@
     filter: brightness(0.5) blur(4px);
   }
   100% { 
-    transform: perspective(2000px) rotateY(0deg) scaleX(1) translateX(0); 
+    transform: none; 
     opacity: 1; 
-    filter: brightness(1) blur(0);
+    filter: none;
   }
 }
 

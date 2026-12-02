@@ -253,8 +253,8 @@ export function AnalyticsDashboard() {
 
   if (!selectedProjectId) {
     return (
-      <div className="flex flex-col items-center justify-center h-[70vh] text-slate-500 italic">
-        Pick a project on the left to see its analytics.
+      <div className="flex flex-col items-center justify-center h-[70vh] text-slate-500 italic px-4 text-center">
+        Pick a project from the menu to see its analytics.
       </div>
     );
   }
@@ -262,38 +262,38 @@ export function AnalyticsDashboard() {
   const appTypeOptions = ['all', 'Game', 'Enterprise', 'Kiosk'];
 
   return (
-    <div className="space-y-8 max-w-6xl mx-auto">
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div className="space-y-6 sm:space-y-8 max-w-6xl mx-auto">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-black tracking-tight text-slate-100 flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-500 ring-1 ring-cyan-500/20 shadow-lg shadow-cyan-500/5">
+          <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-100 flex items-center gap-3">
+            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-500 ring-1 ring-cyan-500/20 shadow-lg shadow-cyan-500/5 shrink-0">
               <Activity size={24} />
             </div>
             How's this app doing?
           </h2>
-          <p className="text-slate-400 mt-2">
+          <p className="text-slate-400 text-sm sm:text-base mt-2">
             {activeProject
               ? `Real-world activity from ${activeProject.name}${activeProject.applicationType ? ` — a ${activeProject.applicationType} app` : ''}.`
               : 'Real-world activity from your app.'}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative">
+        <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+          <div className="relative w-full sm:w-auto">
             <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search events..."
-              className="pl-7 pr-3 py-2 bg-slate-950 border border-slate-800 rounded text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-cyan-500/50 w-40"
+              className="pl-7 pr-3 py-2 bg-slate-950 border border-slate-800 rounded text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-cyan-500/50 w-full sm:w-44"
             />
           </div>
 
           <select
             value={dateRangeDays}
             onChange={(e) => setDateRangeDays(Number(e.target.value))}
-            className="bg-slate-950 border border-slate-800 rounded px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500/50"
+            className="bg-slate-950 border border-slate-800 rounded px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500/50 flex-1 sm:flex-none"
           >
             {DATE_RANGE_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>{option.label}</option>
@@ -303,7 +303,7 @@ export function AnalyticsDashboard() {
           <select
             value={selectedAppType}
             onChange={(event) => setSelectedAppType(event.target.value)}
-            className="bg-slate-950 border border-slate-800 rounded px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500/50"
+            className="bg-slate-950 border border-slate-800 rounded px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-cyan-500/50 flex-1 sm:flex-none"
           >
             {appTypeOptions.map((option) => (
               <option key={option} value={option}>
@@ -315,7 +315,7 @@ export function AnalyticsDashboard() {
           <button
             onClick={handleExportCsv}
             disabled={filteredEvents.length === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded text-xs font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/20 disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded text-xs font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/20 disabled:opacity-50 w-full sm:w-auto"
           >
             <Download size={12} /> Export CSV
           </button>
@@ -330,9 +330,9 @@ export function AnalyticsDashboard() {
 
       <Card className="bg-slate-900/50 border-slate-800 shadow-xl">
         <CardHeader className="pb-2">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-              <CalendarDays size={14} className="text-cyan-500" /> Activity Over the Last 30 Days
+              <CalendarDays size={14} className="text-cyan-500 shrink-0" /> Activity Over the Last 30 Days
             </CardTitle>
             {trendSummary && (
               <span
@@ -358,15 +358,15 @@ export function AnalyticsDashboard() {
         </CardContent>
       </Card>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Card className="bg-slate-900/50 border-slate-800 shadow-xl md:col-span-2">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <Card className="bg-slate-900/50 border-slate-800 shadow-xl lg:col-span-2">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
               <TrendingUp size={14} className="text-cyan-500" /> Activity Breakdown
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="flex flex-col md:flex-row gap-6 items-center">
+            <div className="flex flex-col sm:flex-row gap-6 items-center">
               <Donut segments={donutSegments} centerValue={summary.total.toLocaleString()} centerLabel="Total" />
               <div className="flex-1 space-y-2 w-full">
                 {Object.entries(EVENT_GROUPS).map(([groupKey, groupMeta]) => {
@@ -487,7 +487,7 @@ function NarrativeSummary({ summary, scanned, totalDevices }) {
   const closeRate = summary.cleanCloseRate;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <StatTile
         icon={LogIn}
         color="#10b981"
